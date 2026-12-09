@@ -1,0 +1,559 @@
+/* ======================================================================
+   CSS3 STYLESHEET: BudgetMeals | SDG 2 Zero Hunger | CIS 1102 Portfolio
+   No JavaScript is used. All interactivity (tabs, recipe cards,
+   checklist) is done with CSS and native HTML elements.
+   ====================================================================== */
+
+/* TOPIC: CSS Custom Variables & Root Theme Definitions
+   Color theme: fresh greens (food/health), warm orange (appetite), cream background */
+:root {
+  --primary-color: #1b4332;   /* Deep green: header, headings (white text = high contrast) */
+  --secondary-color: #2d6a4f; /* Mid green: sub-headings, borders */
+  --accent-color: #c2410c;    /* Burnt orange: buttons, prices (white text = 5:1 contrast) */
+  --soft-green: #d8f3dc;      /* Light green: highlights */
+  --cream: #fff8ec;           /* Warm page background */
+  --card-bg: #ffffff;         /* Card background */
+  --text-main: #212529;       /* Near-black body text */
+  --border-color: #e0e0e0;    /* Table/card borders */
+  --dark-bg: #1e1e1e;         /* Code block background */
+}
+
+/* TOPIC: Global Resets & Typography (readable font, line spacing for Cognitive accessibility) */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* Smooth scrolling when nav links are clicked */
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-main);
+  background-color: var(--cream);
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* TOPIC: WCAG 2.1 Motor Accessibility (skip link + visible keyboard focus) */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--accent-color);
+  color: #ffffff;
+  padding: 10px 16px;
+  z-index: 2000;
+}
+
+.skip-link:focus {
+  left: 10px;
+  top: 10px;
+}
+
+a:focus,
+summary:focus,
+input:focus + label {
+  outline: 3px solid #ffb703;
+  outline-offset: 3px;
+}
+
+/* TOPIC: High-Contrast Accessible WCAG 2.1 Visual Formatting (header) */
+header {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  padding: 18px 0 10px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  border-bottom: 5px solid var(--accent-color);
+}
+
+.header-container {
+  text-align: center;
+  padding: 0 20px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+header p {
+  margin: 4px 0 10px 0;
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+
+/* TOPIC: Navigation Menu Styling (World Wide Web navigation) */
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+}
+
+nav ul li {
+  display: inline-block;
+  margin: 4px 6px;
+}
+
+nav ul li a {
+  display: inline-block;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+/* Hover transition effect */
+nav ul li a:hover {
+  background-color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+/* TOPIC: Responsive Layout Controls (main container) */
+main {
+  max-width: 1050px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+section {
+  background: var(--card-bg);
+  padding: 30px;
+  margin-bottom: 30px;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  /* Keeps headings visible below the sticky header after clicking nav links */
+  scroll-margin-top: 150px;
+}
+
+h2 {
+  color: var(--primary-color);
+  border-bottom: 3px solid var(--accent-color);
+  padding-bottom: 8px;
+  margin-top: 0;
+}
+
+h3 {
+  color: var(--secondary-color);
+  margin-top: 28px;
+}
+
+h4 {
+  color: var(--primary-color);
+  margin-bottom: 6px;
+}
+
+a {
+  color: var(--secondary-color);
+}
+
+/* TOPIC: Hero Banner (visual introduction with open-source image from Unsplash) */
+.hero {
+  background-image: linear-gradient(rgba(27, 67, 50, 0.78), rgba(27, 67, 50, 0.78)),
+    url("https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1400&q=70");
+  background-color: var(--primary-color); /* Fallback if the image cannot load */
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  text-align: center;
+  padding: 70px 30px;
+}
+
+.hero h2 {
+  color: #ffffff;
+  border-bottom: none;
+  font-size: 2.1rem;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  max-width: 650px;
+  margin: 0 auto 24px auto;
+}
+
+/* TOPIC: Button Styling with hover transition */
+.button {
+  display: inline-block;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.button:hover {
+  background-color: #9a3412;
+  transform: scale(1.06);
+}
+
+/* TOPIC: Responsive Grid/Flexbox Layout Controls (CS discipline & hardware cards) */
+.grid-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 15px;
+}
+
+.card {
+  flex: 1 1 210px;
+  background: var(--soft-green);
+  padding: 15px 20px;
+  border-radius: 10px;
+  border-left: 5px solid var(--secondary-color);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+.card h4 {
+  margin-top: 0;
+}
+
+.card p {
+  margin: 6px 0;
+}
+
+/* TOPIC: CSS-Only Interactive Tabs (Information Systems: user input -> information output) */
+/* The radio buttons are hidden; the labels act as tab buttons */
+.tab-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.tab-label {
+  display: inline-block;
+  background: var(--soft-green);
+  color: var(--primary-color);
+  font-weight: 700;
+  padding: 12px 20px;
+  margin: 0 8px 10px 0;
+  border-radius: 30px;
+  border: 2px solid var(--secondary-color);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.tab-label:hover {
+  transform: translateY(-2px);
+  background: #b7e4c7;
+}
+
+/* Highlight the active tab */
+#plan1:checked ~ label[for="plan1"],
+#plan2:checked ~ label[for="plan2"],
+#plan3:checked ~ label[for="plan3"] {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+/* Hide all plan panels, then show only the selected one */
+.plan-panel {
+  display: none;
+  background: var(--cream);
+  border: 2px dashed var(--accent-color);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 8px;
+}
+
+#plan1:checked ~ #panel1,
+#plan2:checked ~ #panel2,
+#plan3:checked ~ #panel3 {
+  display: block;
+}
+
+.meal-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.meal {
+  flex: 1 1 170px;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meal-time {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--secondary-color);
+  font-weight: 700;
+}
+
+.price {
+  color: var(--accent-color);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.note {
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+/* TOPIC: Recipe Cards with CSS Grid (responsive layout) */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.recipe-card {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover lift effect */
+.recipe-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+.recipe-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background-color: var(--soft-green); /* Shown if the image is slow to load */
+  transition: transform 0.4s ease;
+}
+
+.recipe-card:hover img {
+  transform: scale(1.05);
+}
+
+.recipe-body {
+  padding: 16px 18px 18px 18px;
+}
+
+.recipe-body h4 {
+  margin: 0 0 4px 0;
+  font-size: 1.2rem;
+}
+
+.tag {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #495057;
+}
+
+.cost {
+  display: inline-block;
+  background: var(--accent-color);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 20px;
+  margin: 8px 0;
+}
+
+/* Expandable recipe using the native HTML details element */
+details {
+  margin-top: 6px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--secondary-color);
+  padding: 8px 0;
+}
+
+summary:hover {
+  color: var(--accent-color);
+}
+
+details[open] summary {
+  color: var(--accent-color);
+}
+
+/* TOPIC: Database Tables & Data Hierarchy Tables (HTML table styling) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  font-size: 0.95rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  color: var(--primary-color);
+  padding: 8px 0 4px 0;
+}
+
+table th,
+table td {
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+
+table th {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #f6f9f7;
+}
+
+table tbody tr:hover {
+  background-color: var(--soft-green);
+}
+
+/* Highlight the total row in cost tables */
+tr.total td {
+  font-weight: 800;
+  background-color: #ffe8d6;
+}
+
+/* TOPIC: Interactive Shopping Checklist (CSS-only using checkbox + :checked) */
+.shopping-list {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 14px 20px;
+  border: 2px solid var(--soft-green);
+}
+
+.check-item {
+  padding: 8px 0;
+  border-bottom: 1px dotted #bbb;
+}
+
+.check-item:last-child {
+  border-bottom: none;
+}
+
+.check-item input {
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+  vertical-align: middle;
+  accent-color: var(--secondary-color);
+}
+
+.check-item label {
+  cursor: pointer;
+  font-size: 1.05rem;
+}
+
+/* Cross out the label when its checkbox is ticked */
+.check-item input:checked + label {
+  text-decoration: line-through;
+  color: #6c757d;
+}
+
+/* TOPIC: Algorithms & Pseudocode Display (code block styling) */
+.code-container {
+  background-color: var(--dark-bg);
+  color: #f8f8f2;
+  padding: 15px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.9rem;
+  margin: 15px 0;
+}
+
+.code-container pre {
+  margin: 0;
+}
+
+code {
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+
+p code,
+li code,
+td code {
+  background: #eef2f0;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* TOPIC: Footer Styling */
+footer {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  text-align: center;
+  padding: 22px;
+  font-size: 0.9rem;
+  border-top: 5px solid var(--accent-color);
+}
+
+/* TOPIC: Responsive Design for Mobile Devices (viewport media query) */
+@media (max-width: 700px) {
+  header h1 {
+    font-size: 1.35rem;
+  }
+
+  header {
+    position: static; /* Saves screen space on small phones */
+  }
+
+  section {
+    padding: 20px;
+    scroll-margin-top: 20px;
+  }
+
+  .hero {
+    padding: 45px 18px;
+  }
+
+  .hero h2 {
+    font-size: 1.6rem;
+  }
+
+  .tab-label {
+    display: block;
+    text-align: center;
+    margin-right: 0;
+  }
+
+  /* Allow wide tables to scroll sideways on small screens */
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* TOPIC: Accessibility - respect users who prefer reduced motion (Cognitive/Visual) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

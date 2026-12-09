@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- TOPIC: Introduction to WWW & HTML Standards (document head, metadata, external CSS link) -->
+  <title>BudgetMeals | SDG 2 Zero Hunger &amp; CIS 1102 Portfolio</title>
+  <meta name="description" content="BudgetMeals: affordable meal ideas, simple recipes and estimated ingredient costs. SDG 2 Zero Hunger case study.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOPIC: HTML5 Semantics & WCAG 2.1 (skip link for keyboard users - Motor accessibility) -->
+  <a class="skip-link" href="#overview">Skip to main content</a>
+
+  <!-- TOPIC: World Wide Web Navigation & HTML Layout (header + nav) -->
+  <header>
+    <div class="header-container">
+      <h1>🍲 BudgetMeals: Affordable Meal Ideas</h1>
+      <p>SDG 2 – Zero Hunger | CIS 1102 / CIS 1104 Integrated Portfolio</p>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#overview">1.0 Overview &amp; SDG</a></li>
+        <li><a href="#try-it">Try It: Meals</a></li>
+        <li><a href="#systems-architecture">2.0 Systems</a></li>
+        <li><a href="#hci-future">3.0 HCI &amp; Future</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================================================================ -->
+    <!-- HERO BANNER (visual introduction)                                  -->
+    <!-- ================================================================ -->
+    <section class="hero">
+      <div class="hero-text">
+        <h2>Good food should never be out of reach.</h2>
+        <p>Find simple recipes, see the estimated cost of every ingredient, and plan a full day of meals on a small budget.</p>
+        <a class="button" href="#try-it">See Budget Meal Plans</a>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 1: SYSTEM OVERVIEW & SDG ALIGNMENT                         -->
+    <!-- ================================================================ -->
+    <section id="overview">
+      <h2>1.0 System Overview &amp; Sustainable Development Alignment</h2>
+
+      <!-- TOPIC: Areas of the Computer Science Discipline -->
+      <article>
+        <h3>1.1 System Background, Purpose &amp; CS Discipline Areas</h3>
+        <p>BudgetMeals is a web-based platform that provides affordable meal suggestions, simple recipes, and estimated ingredient costs. Many people struggle to find budget-friendly meals that are also healthy. BudgetMeals helps users manage their food expenses by showing exactly what a meal costs before they shop.</p>
+        <p><strong>Key features:</strong> budget meal plans, recipe cards with step-by-step instructions, cost breakdown tables, and a tick-off shopping list.</p>
+        <div class="grid-container">
+          <div class="card"><h4>Software Engineering</h4><p>Modular HTML/CSS web pages with clear structure.</p></div>
+          <div class="card"><h4>Database Systems</h4><p>Recipes, ingredients and prices stored in related tables.</p></div>
+          <div class="card"><h4>Networking</h4><p>Browser requests pages from a web server over HTTPS.</p></div>
+          <div class="card"><h4>Artificial Intelligence</h4><p>Future: AI meal suggestions based on budget.</p></div>
+        </div>
+      </article>
+
+      <!-- TOPIC: Computer Systems & Uses -->
+      <article>
+        <h3>1.2 Target Audience &amp; Core Tasks</h3>
+        <p><strong>Primary users:</strong> students, low-income families, and workers living on tight daily budgets. <strong>Secondary users:</strong> barangay nutrition workers, community pantry volunteers, and teachers who plan feeding programs.</p>
+        <p><strong>Core tasks:</strong></p>
+        <ol>
+          <li>Choose a daily budget level and view a matching meal plan.</li>
+          <li>Open a recipe and read the simple cooking steps.</li>
+          <li>Check the estimated ingredient costs and cost per serving.</li>
+          <li>Tick off ingredients on the shopping list.</li>
+          <li>Compare cheaper and more comfortable meal options.</li>
+        </ol>
+      </article>
+
+      <!-- TOPIC: HCI & SDG Alignment -->
+      <article>
+        <h3>1.3 SDG 2 Alignment Analysis (Zero Hunger)</h3>
+        <p>BudgetMeals supports <strong>UN SDG 2: Zero Hunger</strong>, especially Target 2.1, which aims to ensure that all people have access to safe, nutritious and sufficient food all year round. A major barrier is not only food availability but <em>affordability</em>. When families cannot estimate what a meal costs, they may skip meals or buy cheap food that lacks nutrition. By showing estimated costs for each ingredient, the website turns an unclear grocery decision into a clear, planned one.</p>
+        <p>The system's mechanisms directly support this goal. The budget planner groups meals by daily spending level so users can choose what fits their wallet. Recipe cards use common local ingredients such as eggs, mung beans (monggo), eggplant, leafy vegetables and canned fish, which are inexpensive sources of protein, fiber and vitamins. The cost calculation shows cost per serving, making it easy to compare meals fairly.</p>
+        <p>Finally, BudgetMeals builds food knowledge. Simple recipes with short steps lower the skill barrier, and the shopping list helps people avoid impulse purchases and food waste. When shared with community groups, the site can support feeding programs and nutrition education, moving users from hunger-related stress toward confident, healthy meal planning.</p>
+      </article>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- INTERACTIVE DEMO: THE ACTUAL BUDGETMEALS WEBSITE FEATURES          -->
+    <!-- ================================================================ -->
+    <section id="try-it">
+      <h2>🍽️ Try It: Budget Meal Plans &amp; Recipes</h2>
+
+      <!-- TOPIC: Information Systems (Data -> Information -> Knowledge: user picks budget, system shows plan) -->
+      <article>
+        <h3>Step 1: Pick your daily food budget</h3>
+        <p>Click a button below. Prices are <strong>estimates</strong> in Philippine pesos (₱) and may change by market and season.</p>
+
+        <!-- Tabs using radio buttons -->
+        <div class="tabs">
+          <input class="tab-radio" type="radio" name="plan" id="plan1" checked>
+          <label class="tab-label" for="plan1">💚 Tight: under ₱100</label>
+
+          <input class="tab-radio" type="radio" name="plan" id="plan2">
+          <label class="tab-label" for="plan2">🧡 Balanced: under ₱150</label>
+
+          <input class="tab-radio" type="radio" name="plan" id="plan3">
+          <label class="tab-label" for="plan3">❤️ Comfortable: under ₱250</label>
+
+          <div class="plan-panel" id="panel1">
+            <h4>One-day plan: about ₱97</h4>
+            <div class="meal-row">
+              <div class="meal"><span class="meal-time">Breakfast</span><strong>Garlic fried rice &amp; egg</strong><span class="price">₱19</span></div>
+              <div class="meal"><span class="meal-time">Lunch</span><strong>Ginisang monggo + rice</strong><span class="price">₱33</span></div>
+              <div class="meal"><span class="meal-time">Dinner</span><strong>Sardines &amp; pechay + rice</strong><span class="price">₱45</span></div>
+            </div>
+            <p class="note">Nutrition note: eggs, mung beans and fish give protein; pechay and malunggay add vitamins.</p>
+          </div>
+
+          <div class="plan-panel" id="panel2">
+            <h4>One-day plan: about ₱133</h4>
+            <div class="meal-row">
+              <div class="meal"><span class="meal-time">Breakfast</span><strong>Oatmeal with banana</strong><span class="price">₱25</span></div>
+              <div class="meal"><span class="meal-time">Lunch</span><strong>Chicken tinola + rice</strong><span class="price">₱50</span></div>
+              <div class="meal"><span class="meal-time">Dinner</span><strong>Tortang talong + rice</strong><span class="price">₱43</span></div>
+              <div class="meal"><span class="meal-time">Snack</span><strong>Ripe banana</strong><span class="price">₱15</span></div>
+            </div>
+            <p class="note">Nutrition note: chicken and eggs for protein, green papaya and chili leaves for vitamins.</p>
+          </div>
+
+          <div class="plan-panel" id="panel3">
+            <h4>One-day plan: about ₱230</h4>
+            <div class="meal-row">
+              <div class="meal"><span class="meal-time">Breakfast</span><strong>Pandesal with egg &amp; tomato</strong><span class="price">₱35</span></div>
+              <div class="meal"><span class="meal-time">Lunch</span><strong>Pork adobo, kangkong + rice</strong><span class="price">₱95</span></div>
+              <div class="meal"><span class="meal-time">Dinner</span><strong>Fish sinigang + rice</strong><span class="price">₱100</span></div>
+            </div>
+            <p class="note">Nutrition note: a balanced mix of protein, vegetables and carbohydrates.</p>
+          </div>
+        </div>
+      </article>
+
+      <article>
+        <h3>Step 2: Open a recipe card</h3>
+        <p>Hover over a photo, then click <em>"View recipe &amp; costs"</em> to open or close the details.</p>
+
+        <div class="recipe-grid">
+
+          <!-- Recipe 1 -->
+          <div class="recipe-card">
+            <img src="images/GarlicFriedRice.jpg" alt="Fried rice with eggs and garlic">
+            <div class="recipe-body">
+              <h4>Garlic Fried Rice &amp; Egg</h4>
+              <p class="tag">Breakfast • 10 min • serves 2</p>
+              <p class="cost">≈ ₱19 per serving</p>
+              <details>
+                <summary>View recipe &amp; costs</summary>
+                <table>
+                  <thead><tr><th>Ingredient</th><th>Est. cost</th></tr></thead>
+                  <tbody>
+                    <tr><td>Leftover rice, 2 cups</td><td>₱10</td></tr>
+                    <tr><td>Garlic</td><td>₱3</td></tr>
+                    <tr><td>Eggs, 2 pcs</td><td>₱20</td></tr>
+                    <tr><td>Cooking oil</td><td>₱3</td></tr>
+                    <tr><td>Salt</td><td>₱1</td></tr>
+                    <tr class="total"><td>Total</td><td>₱37</td></tr>
+                  </tbody>
+                </table>
+                <ol>
+                  <li>Heat oil and fry chopped garlic until golden.</li>
+                  <li>Add rice and salt, stir for 3 minutes.</li>
+                  <li>Fry the eggs and serve on top.</li>
+                </ol>
+              </details>
+            </div>
+          </div>
+
+          <!-- Recipe 2 -->
+          <div class="recipe-card">
+            <img src="images/GinisangMonggo.png" alt="Ginisang monggo with dried fish">
+            <div class="recipe-body">
+              <h4>Ginisang Monggo</h4>
+              <p class="tag">Lunch • 40 min • serves 4</p>
+              <p class="cost">≈ ₱19 per serving</p>
+              <details>
+                <summary>View recipe &amp; costs</summary>
+                <table>
+                  <thead><tr><th>Ingredient</th><th>Est. cost</th></tr></thead>
+                  <tbody>
+                    <tr><td>Mung beans, 1 cup</td><td>₱30</td></tr>
+                    <tr><td>Tomato</td><td>₱8</td></tr>
+                    <tr><td>Onion</td><td>₱5</td></tr>
+                    <tr><td>Garlic</td><td>₱3</td></tr>
+                    <tr><td>Malunggay or spinach</td><td>₱10</td></tr>
+                    <tr><td>Dried small fish (dilis)</td><td>₱15</td></tr>
+                    <tr><td>Cooking oil</td><td>₱4</td></tr>
+                    <tr class="total"><td>Total</td><td>₱75</td></tr>
+                  </tbody>
+                </table>
+                <ol>
+                  <li>Boil mung beans in water until soft (about 25 minutes).</li>
+                  <li>Sauté garlic, onion and tomato; add dried fish.</li>
+                  <li>Pour in the beans, simmer 5 minutes.</li>
+                  <li>Add leafy greens and cook 2 more minutes.</li>
+                </ol>
+              </details>
+            </div>
+          </div>
+
+          <!-- Recipe 3 -->
+          <div class="recipe-card">
+            <img src="images/TortangTalong.jpg" alt="Eggplant cooked with egg omelette">
+            <div class="recipe-body">
+              <h4>Tortang Talong</h4>
+              <p class="tag">Dinner • 20 min • serves 2</p>
+              <p class="cost">≈ ₱28.50 per serving</p>
+              <details>
+                <summary>View recipe &amp; costs</summary>
+                <table>
+                  <thead><tr><th>Ingredient</th><th>Est. cost</th></tr></thead>
+                  <tbody>
+                    <tr><td>Eggplant, 2 pcs</td><td>₱30</td></tr>
+                    <tr><td>Eggs, 2 pcs</td><td>₱20</td></tr>
+                    <tr><td>Cooking oil</td><td>₱6</td></tr>
+                    <tr><td>Salt</td><td>₱1</td></tr>
+                    <tr class="total"><td>Total</td><td>₱57</td></tr>
+                  </tbody>
+                </table>
+                <ol>
+                  <li>Grill or boil eggplants, then peel off the skin.</li>
+                  <li>Flatten with a fork and dip in beaten egg with salt.</li>
+                  <li>Pan-fry until golden on both sides.</li>
+                </ol>
+              </details>
+            </div>
+          </div>
+
+          <!-- Recipe 4 -->
+          <div class="recipe-card">
+            <img src="images/ChickenTinola.jpg" alt="A bowl of chicken tinola with healthy green vegetables">
+            <div class="recipe-body">
+              <h4>Chicken Tinola</h4>
+              <p class="tag">Lunch • 45 min • serves 4</p>
+              <p class="cost">≈ ₱36 per serving</p>
+              <details>
+                <summary>View recipe &amp; costs</summary>
+                <table>
+                  <thead><tr><th>Ingredient</th><th>Est. cost</th></tr></thead>
+                  <tbody>
+                    <tr><td>Chicken, 400 g</td><td>₱90</td></tr>
+                    <tr><td>Green papaya or sayote</td><td>₱25</td></tr>
+                    <tr><td>Ginger</td><td>₱8</td></tr>
+                    <tr><td>Onion</td><td>₱5</td></tr>
+                    <tr><td>Chili leaves</td><td>₱7</td></tr>
+                    <tr><td>Fish sauce</td><td>₱5</td></tr>
+                    <tr><td>Cooking oil</td><td>₱5</td></tr>
+                    <tr class="total"><td>Total</td><td>₱145</td></tr>
+                  </tbody>
+                </table>
+                <ol>
+                  <li>Sauté ginger and onion, then add chicken and fish sauce.</li>
+                  <li>Add water and simmer for 25 minutes.</li>
+                  <li>Add papaya, cook until tender, then add chili leaves.</li>
+                </ol>
+              </details>
+            </div>
+          </div>
+
+          <!-- Recipe 5 -->
+          <div class="recipe-card">
+            <img src="images/SardinesAndPechay.jpg" alt="Sardines and pechay cooked Filipino style">
+            <div class="recipe-body">
+              <h4>Sardines &amp; Pechay</h4>
+              <p class="tag">Dinner • 15 min • serves 2</p>
+              <p class="cost">≈ ₱31 per serving</p>
+              <details>
+                <summary>View recipe &amp; costs</summary>
+                <table>
+                  <thead><tr><th>Ingredient</th><th>Est. cost</th></tr></thead>
+                  <tbody>
+                    <tr><td>Canned sardines</td><td>₱28</td></tr>
+                    <tr><td>Pechay</td><td>₱15</td></tr>
+                    <tr><td>Garlic</td><td>₱3</td></tr>
+                    <tr><td>Onion</td><td>₱5</td></tr>
+                    <tr><td>Tomato</td><td>₱8</td></tr>
+                    <tr><td>Cooking oil</td><td>₱3</td></tr>
+                    <tr class="total"><td>Total</td><td>₱62</td></tr>
+                  </tbody>
+                </table>
+                <ol>
+                  <li>Sauté garlic, onion and tomato.</li>
+                  <li>Add sardines and break them up gently.</li>
+                  <li>Add pechay and cook for 2 minutes.</li>
+                </ol>
+              </details>
+            </div>
+          </div>
+
+          <!-- Recipe 6 -->
+          <div class="recipe-card">
+            <img src="images/VeggiePancitCanton.png" alt="A plate of Philippine-made noodles called Pancit Canton with vegetables">
+            <div class="recipe-body">
+              <h4>Veggie Pancit Canton</h4>
+              <p class="tag">Snack or dinner • 15 min • serves 2</p>
+              <p class="cost">≈ ₱30.50 per serving</p>
+              <details>
+                <summary>View recipe &amp; costs</summary>
+                <table>
+                  <thead><tr><th>Ingredient</th><th>Est. cost</th></tr></thead>
+                  <tbody>
+                    <tr><td>Pancit canton, 2 packs</td><td>₱30</td></tr>
+                    <tr><td>Cabbage</td><td>₱10</td></tr>
+                    <tr><td>Carrot</td><td>₱8</td></tr>
+                    <tr><td>Egg, 1 pc</td><td>₱10</td></tr>
+                    <tr><td>Garlic</td><td>₱3</td></tr>
+                    <tr class="total"><td>Total</td><td>₱61</td></tr>
+                  </tbody>
+                </table>
+                <ol>
+                  <li>Sauté garlic, then add sliced cabbage and carrot.</li>
+                  <li>Add water and the noodles with seasoning.</li>
+                  <li>Stir in the beaten egg and serve hot.</li>
+                </ol>
+              </details>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <article>
+        <h3>Step 3: Tick off your shopping list</h3>
+        <p>Click an item to cross it out. This list is for the <strong>₱97 Tight plan</strong>.</p>
+        <div class="shopping-list">
+          <div class="check-item"><input type="checkbox" id="s1"><label for="s1">Rice (about 6 cups cooked)</label></div>
+          <div class="check-item"><input type="checkbox" id="s2"><label for="s2">Eggs, 2 pcs</label></div>
+          <div class="check-item"><input type="checkbox" id="s3"><label for="s3">Mung beans, 1 cup</label></div>
+          <div class="check-item"><input type="checkbox" id="s4"><label for="s4">Canned sardines, 1 can</label></div>
+          <div class="check-item"><input type="checkbox" id="s5"><label for="s5">Pechay, 1 small bunch</label></div>
+          <div class="check-item"><input type="checkbox" id="s6"><label for="s6">Garlic, onion and tomato</label></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 2: COMPUTING & SYSTEMS ARCHITECTURE ANALYSIS               -->
+    <!-- ================================================================ -->
+    <section id="systems-architecture">
+      <h2>2.0 Computing &amp; Systems Architecture Analysis</h2>
+
+      <!-- TOPIC: UCD Aspects (User Profiles, Task Analysis, Goals) -->
+      <article>
+        <h3>2.1 User-Centered Design (UCD) Aspects</h3>
+        <table>
+          <thead><tr><th>User Profile</th><th>Skill Level</th><th>Goal</th><th>Task Difficulty</th></tr></thead>
+          <tbody>
+            <tr><td>Student (18–24)</td><td>Comfortable with phones</td><td>Cheap daily meals</td><td>Low: 2–3 clicks</td></tr>
+            <tr><td>Parent / household budgeter</td><td>Basic web skills</td><td>Feed a family for less</td><td>Low to medium</td></tr>
+            <tr><td>Barangay nutrition worker</td><td>Basic computer use</td><td>Plan low-cost feeding menus</td><td>Medium: compares several meals</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Task analysis (view a recipe cost):</strong> (1) open the website → (2) choose a budget tab → (3) open a recipe card → (4) read the cost table. This is only four steps, with no sign-up needed.</p>
+        <p><strong>System effectiveness:</strong> a user can see the estimated cost of a meal in under one minute, which supports the goal of planning meals within a budget.</p>
+      </article>
+
+      <!-- TOPIC: Concepts and Definitions of Information Systems (Data -> Information -> Knowledge) -->
+      <article>
+        <h3>2.2 Data, Information &amp; Knowledge Mapping</h3>
+        <table>
+          <thead><tr><th>Data (Raw Facts)</th><th>Information (Processed)</th><th>Knowledge (Actionable Insight)</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Eggs ₱10 each; rice ₱10 per 2 cups; garlic ₱3</td>
+              <td>Garlic fried rice &amp; egg costs ₱37 for 2 servings (₱19 each)</td>
+              <td>This breakfast fits inside a ₱100/day budget, leaving ₱81 for lunch and dinner</td>
+            </tr>
+            <tr>
+              <td>Daily budget entered by user: ₱133</td>
+              <td>Meal plan total of ₱133 matches the "Balanced" tier</td>
+              <td>The family can eat three meals plus a snack without overspending</td>
+            </tr>
+            <tr>
+              <td>Many users view monggo recipes on weekdays</td>
+              <td>Monggo is the most popular budget lunch</td>
+              <td>Highlight more bean-based recipes to support protein intake</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <!-- TOPIC: Algorithm, Pseudocode, Flowcharting -->
+      <article>
+        <h3>2.3 Algorithmic Logic: Pseudocode &amp; Flowchart</h3>
+        <p>The core logic adds up ingredient costs, finds the cost per serving, and checks it against the user's budget.</p>
+
+        <h4>Flowchart</h4>
+		<img src="images/flowchart.png" alt="Flowchart following the pseudocode written below">
+
+        <h4>Pseudocode</h4>
+        <div class="code-container">
+<pre><code>
+BEGIN CalculateMealCost
+  INPUT ingredient_costs, servings, meal_budget
+
+  SET total = 0
+  FOR EACH cost IN ingredient_costs
+    SET total = total + cost
+  ENDFOR
+
+  SET per_serving = total / servings
+
+  IF per_serving &lt;= meal_budget THEN
+    SET status = "Within budget"
+  ELSE
+    SET status = "Over budget - try a cheaper recipe"
+  ENDIF
+
+  DISPLAY total, per_serving, status
+END CalculateMealCost
+</code></pre>
+        </div>
+        <p><strong>Example:</strong> Tortang talong has costs 30 + 20 + 6 + 1 = ₱57. For 2 servings, per_serving = 57 / 2 = ₱28.50. With a meal budget of ₱40, the status is "Within budget".</p>
+      </article>
+
+      <!-- TOPIC: Concept of Number Systems -->
+      <article>
+        <h3>2.4 Low-Level Data Representation &amp; Number Systems</h3>
+        <p>Computers store the price data as binary. Using the total cost of ₱37 as an example:</p>
+        <table>
+          <thead><tr><th>System</th><th>Value</th><th>Where it appears</th></tr></thead>
+          <tbody>
+            <tr><td>Decimal (Base 10)</td><td>37</td><td>Prices shown to users</td></tr>
+            <tr><td>Binary (Base 2)</td><td>100101</td><td>How the processor stores the number</td></tr>
+            <tr><td>Octal (Base 8)</td><td>45</td><td>Server file permissions (e.g., chmod 755)</td></tr>
+            <tr><td>Hexadecimal (Base 16)</td><td>25</td><td>Web colors (e.g., #2D6A4F green)</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Check:</strong> 37 = 32 + 4 + 1, so binary is 100101. In octal, 4×8 + 5 = 37. In hex, 2×16 + 5 = 37.</p>
+        <p><strong>Two's complement (negative numbers):</strong> if the system stores a ₱37 discount as -37 in 8 bits:</p>
+        <div class="code-container">
+<pre><code>
+Step 1: +37 in binary (8-bit)      = 00100101
+Step 2: Invert the bits (1's comp) = 11011010
+Step 3: Add 1 (2's complement)     = 11011011   (this is -37)
+</code></pre>
+        </div>
+      </article>
+
+      <!-- TOPIC: Computer Hardware Concepts -->
+      <article>
+        <h3>2.5 Hardware Components &amp; Peripherals</h3>
+        <div class="grid-container">
+          <div class="card">
+            <h4>Internal Hardware</h4>
+            <p><strong>Client (phone/laptop):</strong> CPU, RAM, internal storage, motherboard.</p>
+            <p><strong>Server:</strong> multi-core CPU, 8 GB+ RAM, SSD storage, network interface card.</p>
+          </div>
+          <div class="card">
+            <h4>External Hardware</h4>
+            <p>Monitor or phone screen, router/modem, optional printer for printing shopping lists.</p>
+          </div>
+          <div class="card">
+            <h4>Input / Output Devices</h4>
+            <p><strong>Input:</strong> touchscreen, keyboard, mouse.</p>
+            <p><strong>Output:</strong> display screen, speakers (for screen readers), printer.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- TOPIC: Software & Application Concepts & Types -->
+      <article>
+        <h3>2.6 Software Stack &amp; Application Categories</h3>
+        <ul>
+          <li><strong>System Software:</strong> Android/iOS/Windows on the client; Linux (Ubuntu Server) on the web server.</li>
+          <li><strong>Utility Software:</strong> antivirus, backup tool, file compression (zip).</li>
+          <li><strong>Application Software:</strong> web browser (Chrome, Firefox, Edge, Safari), web server (Nginx), and the BudgetMeals website built with HTML5 and CSS3.</li>
+          <li><strong>Productivity Software:</strong> a spreadsheet used to update ingredient prices.</li>
+        </ul>
+      </article>
+
+      <!-- TOPIC: Database Systems Approach (Relational vs Traditional Files) -->
+      <article>
+        <h3>2.7 Database Systems &amp; Data Modeling</h3>
+        <p>Traditional file processing (like a list of recipes in a text file) causes <strong>data redundancy</strong>: for example, the price of eggs would be repeated in many recipes, and changing one price means editing every file. A <strong>relational database</strong> stores each fact once and links tables using keys.</p>
+
+        <table>
+          <caption>Table: Recipes</caption>
+          <thead><tr><th>Attribute</th><th>Key</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>recipe_id</td><td>PK</td><td>1</td></tr>
+            <tr><td>recipe_name</td><td></td><td>Tortang Talong</td></tr>
+            <tr><td>servings</td><td></td><td>2</td></tr>
+            <tr><td>meal_type</td><td></td><td>Dinner</td></tr>
+          </tbody>
+        </table>
+
+        <table>
+          <caption>Table: Ingredients</caption>
+          <thead><tr><th>Attribute</th><th>Key</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>ingredient_id</td><td>PK</td><td>10</td></tr>
+            <tr><td>ingredient_name</td><td></td><td>Egg</td></tr>
+            <tr><td>unit</td><td></td><td>piece</td></tr>
+            <tr><td>price_per_unit</td><td></td><td>₱10.00</td></tr>
+          </tbody>
+        </table>
+
+        <table>
+          <caption>Table: Recipe_Ingredients (links the two tables)</caption>
+          <thead><tr><th>Attribute</th><th>Key</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>recipe_id</td><td>FK → Recipes</td><td>1</td></tr>
+            <tr><td>ingredient_id</td><td>FK → Ingredients</td><td>10</td></tr>
+            <tr><td>quantity</td><td></td><td>2</td></tr>
+          </tbody>
+        </table>
+        <p><strong>Benefits:</strong> update a price once and all recipe costs change; foreign keys prevent recipes from using ingredients that do not exist; queries can quickly find all recipes under ₱30 per serving.</p>
+        <p><em>Note: this demo website stores its content directly in HTML. The tables above describe the planned backend for a full version.</em></p>
+      </article>
+
+      <!-- TOPIC: Intro to Computer Networks & Intro to WWW -->
+      <article>
+        <h3>2.8 Networking &amp; World Wide Web Architecture</h3>
+        <img src="images/architecture.png" alt="Diagram: a browser sends an HTTPS request to a web server, which queries a database and returns an HTML and CSS response" width="75%">
+        <ul>
+          <li><strong>Client-server model:</strong> the browser (client) asks for a page; the web server sends back <code>index.html</code> and <code>style.css</code>.</li>
+          <li><strong>HTTP vs HTTPS:</strong> HTTP is the protocol for transferring web pages; HTTPS adds encryption (TLS) so data cannot be read on the way.</li>
+          <li><strong>HTML vs HTTP:</strong> HTML is the language that describes the page; HTTP is the way it travels.</li>
+          <li><strong>Topology:</strong> users connect in a star topology to a home or mobile network router, which links to the internet.</li>
+          <li><strong>Browser compatibility:</strong> uses standard HTML5 and CSS3 that work in current Chrome, Firefox, Edge and Safari.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECTION 3: HCI EVALUATION, SECURITY & FUTURE TECHNOLOGIES          -->
+    <!-- ================================================================ -->
+    <section id="hci-future">
+      <h2>3.0 HCI Evaluation, Security &amp; Future Technologies</h2>
+
+      <!-- TOPIC: Usability Principles Evaluation (Learnability, Efficiency, Memorability, Error Handling, Satisfaction) -->
+      <article>
+        <h3>3.1 Usability Principles Evaluation</h3>
+        <ul>
+          <li><strong>Learnability:</strong> big colored buttons, plain language and numbered steps mean a first-time user knows what to click. No account or tutorial is needed.</li>
+          <li><strong>Efficiency:</strong> any recipe cost is reachable in about four clicks, and the budget tabs show a full day's plan at once.</li>
+          <li><strong>Memorability:</strong> the layout is consistent: the same card design is used for every recipe, so returning users find things quickly.</li>
+          <li><strong>Error Handling:</strong> the site has no typing forms, so users cannot submit wrong data. Clicking a wrong tab is easily reversed by clicking another.</li>
+          <li><strong>Satisfaction:</strong> warm food-themed colors, photos and hover effects make the site pleasant to use.</li>
+        </ul>
+      </article>
+
+      <!-- TOPIC: WCAG 2.1 Accessibility Analysis -->
+      <article>
+        <h3>3.2 Accessibility Analysis (WCAG 2.1)</h3>
+        <table>
+          <thead><tr><th>Dimension</th><th>Feature in BudgetMeals</th><th>WCAG idea</th></tr></thead>
+          <tbody>
+            <tr><td>Visual</td><td>Dark text on light backgrounds, white text on dark green, <code>alt</code> text on all images, resizable text units (rem)</td><td>1.1.1 Text alternatives, 1.4.3 Contrast</td></tr>
+            <tr><td>Auditory</td><td>No audio or video is used, so all information is available as text</td><td>1.2 Time-based media (not needed)</td></tr>
+            <tr><td>Motor</td><td>Large click areas, "skip to main content" link, tabs and checkboxes work with the keyboard (Tab, Space, arrow keys), visible focus outlines</td><td>2.1.1 Keyboard, 2.4.1 Bypass blocks, 2.4.7 Focus visible</td></tr>
+            <tr><td>Cognitive</td><td>Short sentences, numbered steps, consistent layout, clear headings, no time limits or flashing content</td><td>3.2 Predictable, 2.2 Enough time</td></tr>
+          </tbody>
+        </table>
+        <p><em>Honest note:</em> this is a self-evaluation based on design choices. A full audit would use tools such as a contrast checker and a screen reader test.</p>
+      </article>
+
+      <!-- TOPIC: Security, Ethics and Privacy -->
+      <article>
+        <h3>3.3 Security, Privacy &amp; IT Ethics</h3>
+        <ul>
+          <li><strong>Data Privacy Act of 2012 (RA 10173):</strong> this version collects <strong>no personal data</strong>: no forms, no sign-up, no cookies. A future version with accounts would need consent, a privacy notice and data minimization.</li>
+          <li><strong>Cybersecurity:</strong> publish the site over HTTPS; keep server software updated; use strong passwords and backups for the admin who edits prices.</li>
+          <li><strong>Ethical responsibility:</strong> prices are clearly labeled as estimates, nutrition notes are general information only (not medical advice), and image sources are credited.</li>
+          <li><strong>Fairness:</strong> recipes use affordable local ingredients so the site does not favor only wealthy users. Open-source photos are used from Unsplash under its free license.</li>
+        </ul>
+      </article>
+
+      <!-- TOPIC: The Future of Computing (Generative AI, Data Analytics) -->
+      <article>
+        <h3>3.4 The Future of Computing: AI &amp; Data Analytics</h3>
+        <div class="grid-container">
+          <div class="card">
+            <h4>Data Analytics</h4>
+            <p>Track which recipes are opened most and use market price data to detect rising ingredient costs, so estimates stay accurate.</p>
+          </div>
+          <div class="card">
+            <h4>Generative AI</h4>
+            <p>A chatbot where users type their budget and the ingredients they already have, and receive a custom recipe with an estimated cost.</p>
+          </div>
+          <div class="card">
+            <h4>Predictive Models</h4>
+            <p>Forecast seasonal price changes (for example, typhoon season vegetable prices) and suggest cheaper substitutes.</p>
+          </div>
+        </div>
+        <p>These ideas are proposals for a future version and are not part of the current website. AI suggestions would need human review so that nutrition information stays reliable.</p>
+      </article>
+
+      <!-- TOPIC: Prioritized Design & Technical Recommendations -->
+      <article>
+        <h3>3.5 Prioritized Recommendations</h3>
+        <ol>
+          <li><strong>High priority:</strong> connect to a real database so prices update in one place, and add a "last updated" date to every price.</li>
+          <li><strong>High priority:</strong> add a printable shopping list and a Filipino/Cebuano language option for wider reach.</li>
+          <li><strong>Medium priority:</strong> add an offline-ready version for users with weak internet.</li>
+          <li><strong>Low priority:</strong> add a dark mode and an AI recipe assistant.</li>
+        </ol>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- TOPIC: HTML5 Semantics (footer) -->
+  <footer>
+    <p>&copy; 2026 BudgetMeals | SDG 2 Zero Hunger | Developed for CIS 1102 / CIS 1104 Course Requirement</p>
+  </footer>
+
+</body>
+</html>
